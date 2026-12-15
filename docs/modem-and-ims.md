@@ -63,9 +63,19 @@ We have not compared with a stock phone at the same place.
 |---|---|---|
 | No sound for a whole incoming call | The player gave up when the output stream needed more than 100 ms to start | ImsMedia keeps it and waits |
 | Distorted voice | The network sent 12 voice frames per packet, the jitter buffer held 11 | Limit raised to 15 |
+| Short cuts in the voice | The timestamps of the sender jumped when the call was answered. The frames were then played about 24 ms after they arrived instead of 60 ms, and later ones were dropped | The jitter buffer restores the delay and plays a late frame instead of dropping it (20261215-2) |
+| Hard gaps for lost packets | The platform AMR decoder cannot hide a lost frame | ImsMedia repeats the last sound and fades it out (20261215-2) |
 | Extra delay | We offered `maxptime` 240 ms | ImsStack now offers 20 ms |
 
-With the last two, a later test call dropped no frames.
+With the larger limit and the new `maxptime`, a later test call dropped no
+frames, but other calls on build 20261215 still did: 48 in a 6 minute call with
+one packet lost by the network. The two fixes of 20261215-2 have only been
+tested in a simulation of that call, with 116 dropped frames before and 1 after.
+At the end of each call the log has a line with the result:
+
+```
+[Stop] concealed frames[..], cut samples[..], underruns[..]
+```
 
 ## Limits
 

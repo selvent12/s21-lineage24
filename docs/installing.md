@@ -15,7 +15,7 @@ Unlocking the bootloader erases the phone and permanently trips Knox. Installing
 2. Unlock the bootloader and start the phone in Download mode. We used Heimdall on Linux:
 
    ```
-   heimdall flash --RECOVERY recovery-20261215.img --VBMETA vbmeta-20261215.img --no-reboot
+   heimdall flash --RECOVERY recovery-20261215-2.img --VBMETA vbmeta-20261215-2.img --no-reboot
    ```
 
 3. Start **straight into recovery**: Volume Up + Power, with USB plugged in. If stock starts first, it restores its own recovery.
@@ -23,7 +23,7 @@ Unlocking the bootloader erases the phone and permanently trips Knox. Installing
 5. **Apply update > Apply from ADB**, then on the PC:
 
    ```
-   adb sideload lineage-24.0-20261215-UNOFFICIAL-o1s.zip
+   adb sideload lineage-24.0-20261215-2-UNOFFICIAL-o1s.zip
    ```
 
 6. Optional, Google apps: answer **Yes** to the question about additional packages, choose **Apply from ADB** again and sideload [MindTheGapps 17.0.0 arm64](https://github.com/MindTheGapps/17.0.0-arm64/releases) **before the first start**. Accept the warning about the signature: the package is not signed with our key.
@@ -31,7 +31,7 @@ Unlocking the bootloader erases the phone and permanently trips Knox. Installing
 
 ## Updating
 
-Sideload the new zip, then the Google apps again before you reboot. No erasing is needed between builds from this page, because they are signed with the same key:
+Sideload the new zip and reboot. The Google apps stayed in our update from 20261215 to 20261215-2; if they are missing, sideload them again. No erasing is needed between builds from this page, because they are signed with the same key:
 
 ```
 SHA-256 of the certificate: 87:FA:4A:61:40:9F:78:8A:40:4B:A3:F2:66:E8:70:7C:72:FC:49:35:D3:38:E3:57:07:06:6F:00:9E:49:81:DC

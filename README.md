@@ -11,11 +11,12 @@ It has been tested on **one phone with one operator**. We publish it to get feed
 - Unlocking the bootloader erases the phone and permanently trips Knox.
 - Installing erases all data. Back up first. Back up the [EFS partitions](docs/installing.md#after-the-installation) too, right after the first start.
 - **Emergency calls have not been tested.** Do not rely on this ROM as your only phone.
+- **Do not rely on this ROM for emergency alerts** (RO-Alert and others). Build 20261215 and older ones silently drop them. Build 20261215-2 has a fix that no real alert has confirmed yet.
 - The only firmware we tested on is `G991BXXSJHZC2` (One UI 7, Android 15).
 
 ## Status
 
-The current build is **20261215**, the first one signed with our own keys. After a clean install it starts, registers VoLTE and has SELinux enforcing. **Most of the tests below were made on the development builds before it** and are being repeated now.
+The current build is **20261215-2**. It adds the fixes for [emergency alerts](docs/emergency-alerts.md) and for [cuts in the call sound](docs/modem-and-ims.md#other-call-fixes) to build 20261215; everything else is the same. It starts after an update from build 20261215 without erasing data, and the Google apps stayed. **Most of the tests below were made on the development builds before it** and are being repeated now.
 
 | Feature | State |
 | --- | --- |
@@ -24,6 +25,8 @@ The current build is **20261215**, the first one signed with our own keys. After
 | Wi-Fi calling, incoming and outgoing (Vodafone RO) | works |
 | Call waiting, hold and swap over IMS | worked in one test |
 | VoLTE call continues on 2G (SRVCC) | worked in three calls, one of them on this build; see [modem notes](docs/modem-and-ims.md) |
+| Sound of received calls | build 20261215 had short cuts in some calls; changed in 20261215-2, tested only in a simulation so far |
+| Emergency alerts (RO-Alert, cell broadcast) | **broken up to build 20261215**; fixed in 20261215-2, checked with a made-up message but not yet with a real alert |
 | SMS over IMS | works on Vodafone RO; messages from one Orange phone did not arrive, cause unknown |
 | Call volume, earpiece and loudspeaker | fixed, judged by ear; see [volume notes](docs/call-volume.md) |
 | Automatic choice of the call tuning (narrowband/wideband) | works for outgoing calls; some incoming HD calls kept the narrowband tuning, changed in this build, not yet confirmed |
@@ -46,7 +49,6 @@ The current build is **20261215**, the first one signed with our own keys. After
 - Echo at the other side with the loudspeaker at maximum
 - NFC payments
 - Sound over HDMI: the stream runs, nobody has listened to it yet
-- Keeping Google apps across a ROM update: reflash them after every update
 
 ### Security
 
@@ -55,7 +57,7 @@ The current build is **20261215**, the first one signed with our own keys. After
 
 ### Known problems
 
-- Three problems have a fix in this build that is **not yet confirmed**. Please report if you still see them:
+- Three problems have a fix since build 20261215 that is **not yet confirmed**. Please report if you still see them:
   - With a Bluetooth headset, a call started on the earpiece. Workaround: tap the audio button in the call screen and choose the headset; the Phone app asks for the "Nearby devices" permission the first time.
   - The on-screen keyboard did not open in an app whose window was moved from the monitor to the phone. Workaround: close the app from the recent apps and open it again.
   - Chrome (seen with version 159) could hang and then restart Android. The fix worked in a short test; see [Chrome and the native zygote](docs/chrome-native-zygote.md).
@@ -79,6 +81,7 @@ The ROM, recovery, vbmeta and `SHA256SUMS` are on the [releases page](https://gi
 - [Building this ROM](docs/building.md), from the exact sources we used
 - [Modem and IMS calls](docs/modem-and-ims.md) and the [modem protocol reference](docs/modem-protocol.md)
 - [Call volume](docs/call-volume.md)
+- [Emergency alerts](docs/emergency-alerts.md)
 - [External display and desktop mode](docs/external-display.md)
 - [Chrome and the native zygote](docs/chrome-native-zygote.md)
 - [Reporting problems and taking logs](docs/reporting.md)
