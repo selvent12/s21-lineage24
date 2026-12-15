@@ -1,0 +1,25 @@
+From b17dea7ae3666785de166e2ce3b372dce9b37ba9 Mon Sep 17 00:00:00 2001
+From: selvent12 <99832555+selvent12@users.noreply.github.com>
+Date: Fri, 11 Dec 2026 16:19:23 +0200
+Subject: [PATCH 2/3] o1s: Regenerate namespace imports (hardware/samsung)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ Android.bp | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/Android.bp b/Android.bp
+index 9159f3c..6f3f550 100644
+--- a/Android.bp
++++ b/Android.bp
+@@ -5,6 +5,7 @@
+ soong_namespace {
+     imports: [
+         "device/samsung/universal2100-common",
++        "hardware/samsung",
+         "hardware/samsung_slsi-linaro/exynos",
+         "hardware/samsung_slsi-linaro/graphics",
+         "vendor/samsung/universal2100-common",
+-- 
+2.43.0
+

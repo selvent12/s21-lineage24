@@ -1,0 +1,85 @@
+# Modem and IMS calls
+
+## The problem
+
+In our first tests VoLTE calls went silent after 23 s to 5 min. The phone had
+moved from LTE to 2G in the middle of the call, with good LTE signal, and
+nobody had handed the call over.
+
+LineageOS runs IMS on the application processor. The modem only sees data
+packets. On the stock ROM, Samsung's IMS service tells the modem that IMS is
+registered and that a call is running. The Samsung RIL used here does not
+implement `IRadioIms`, the standard Android interface for this, so nobody told
+it.
+
+## The fix: ImsModemBridge
+
+A small app in `device/samsung/universal2100-common/ImsModemBridge`. It runs in
+the phone process, follows the IMS state and sends it over the Samsung
+interfaces that the RIL already offers:
+
+| Information | Interface |
+|---|---|
+| Voice preference: IMS on LTE, circuit-switched on 2G/3G | `ISehRadioChannel/imsd` |
+| IMS registration and its access (LTE, NR or Wi-Fi) | `ISehRadioChannel/imsd` |
+| List of IMS calls and their state | `ISehRadioNetwork.setImsCallList` |
+
+Messages on the channel: 2 bytes length (little endian), 2 unused bytes, main
+command `0x70`, sub command (`0x01` registration, `0x06` preference), type `3`
+(notification), body. The modem answers; we saw result `0x8000` for accepted.
+
+Each call in the list has a state, type bits (voice 1, video 2, emergency 8,
+Wi-Fi 16), direction, conference flag and number. The RIL only forwards calls
+whose number ends in `-Y`.
+
+All fields and messages are described in the [modem protocol reference](modem-protocol.md).
+
+The preference and the registration alone did not help: calls still dropped
+to 2G silently. With the call list the modem performed a real **SRVCC**
+(handover of the running call to 2G).
+
+## Sound after the handover
+
+The call then survived, but was silent. After SRVCC Android must ask the RIL
+for its calls again, and it waits for a notification that this RIL never
+sends. Two commits in `frameworks/opt/telephony` ask directly and repeat for
+up to 2 s if the list is still empty.
+
+Result: in two test calls the voice continued after the switch to 2G, which
+came 42 s and 226 s into the call. IMS registered again 4-5 s after hang-up.
+The repeated query was added later and has not been exercised on a phone yet.
+
+## Why does the phone leave LTE at all?
+
+Not known. SRVCC is ordered by the network. Here it happened on some calls
+with good LTE signal, while a 10 minute call on the same cell stayed on LTE.
+We have not compared with a stock phone at the same place.
+
+## Other call fixes
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| No sound for a whole incoming call | The player gave up when the output stream needed more than 100 ms to start | ImsMedia keeps it and waits |
+| Distorted voice | The network sent 12 voice frames per packet, the jitter buffer held 11 | Limit raised to 15 |
+| Extra delay | We offered `maxptime` 240 ms | ImsStack now offers 20 ms |
+
+With the last two, a later test call dropped no frames.
+
+## Limits
+
+- Tested only with Vodafone RO and one SIM.
+- **Emergency calls have not been tested.** From reading the code, Android tries
+  them over IMS (VoLTE) first while the IMS service is ready, and should fall
+  back to 2G if that fails. The fallback has never run on this phone and may
+  take several seconds. The preference sent to the modem asks for
+  circuit-switched emergency calls, but it does not change Android's choice.
+- Not tested: video calls, two SIMs, and calls that move between Wi-Fi and LTE.
+
+## Checking it on your phone
+
+```
+adb logcat -b all -d | grep -E "ImsModemBridge|SRVCC"
+```
+
+`Registration: 13` is LTE, `18` is Wi-Fi, `20` is 5G. `Calls:` shows
+state/type/incoming/conference, without the number.

@@ -1,0 +1,31 @@
+From 7e3627d393456b63ab342e358c3ecb7f3f57f5e6 Mon Sep 17 00:00:00 2001
+From: selvent12 <99832555+selvent12@users.noreply.github.com>
+Date: Fri, 11 Dec 2026 21:02:32 +0200
+Subject: [PATCH 3/3] o1s: Install the Soundbooster blob as
+ libsamsungSoundbooster_plus_sec
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ Android.bp | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/Android.bp b/Android.bp
+index 6f3f550..6d8de01 100644
+--- a/Android.bp
++++ b/Android.bp
+@@ -221,9 +221,10 @@ cc_prebuilt_library_shared {
+ 
+ cc_prebuilt_library_shared {
+     // Renamed: hardware/samsung (lineage-24.0) has an open-source module with
+-    // the same name. Keep shipping Samsung's own effect under its usual file name.
++    // the same name and install path. Ship Samsung's own effect (ver1050) as
++    // libsamsungSoundbooster_plus_sec.so, see audio_effects.xml.
+     name: "libsamsungSoundbooster_plus_vendor",
+-    stem: "libsamsungSoundbooster_plus",
++    stem: "libsamsungSoundbooster_plus_sec",
+     owner: "samsung",
+     strip: {
+         none: true,
+-- 
+2.43.0
+
