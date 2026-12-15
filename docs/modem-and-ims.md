@@ -47,7 +47,9 @@ up to 2 s if the list is still empty.
 
 Result: in two test calls the voice continued after the switch to 2G, which
 came 42 s and 226 s into the call. IMS registered again 4-5 s after hang-up.
-The repeated query was added later and has not been exercised on a phone yet.
+A third call, on build 20261215, moved to 2G 11 s after the answer and continued
+until a normal hang-up 28 s later. The first query found the call at once, so the
+repeated query has not been needed yet.
 
 ## Why does the phone leave LTE at all?
 

@@ -23,7 +23,7 @@ The current build is **20261215**, the first one signed with our own keys. After
 | VoLTE, incoming and outgoing (Vodafone RO) | works; longest call 67 min |
 | Wi-Fi calling, incoming and outgoing (Vodafone RO) | works |
 | Call waiting, hold and swap over IMS | worked in one test |
-| VoLTE call continues on 2G (SRVCC) | worked in two calls; see [modem notes](docs/modem-and-ims.md) |
+| VoLTE call continues on 2G (SRVCC) | worked in three calls, one of them on this build; see [modem notes](docs/modem-and-ims.md) |
 | SMS over IMS | works on Vodafone RO; messages from one Orange phone did not arrive, cause unknown |
 | Call volume, earpiece and loudspeaker | fixed, judged by ear; see [volume notes](docs/call-volume.md) |
 | Automatic choice of the call tuning (narrowband/wideband) | works for outgoing calls; some incoming HD calls kept the narrowband tuning, changed in this build, not yet confirmed |
