@@ -90,6 +90,7 @@ external/wpa_supplicant_8	12a8b6e4b3882d24bfe55aad832bebb31f2daa0b	Macktherealon
 frameworks/opt/telephony	780c386378d712590389317e9858a70a0e108b69	selvent12	2026-12-12	CallTracker: Query the current calls after SRVCC	own		
 frameworks/opt/telephony	c9f6ee3a3a7bafd38613d351a4a5bda6f16ea1c6	selvent12	2026-12-13	CallTracker: Wait for the circuit-switched call after SRVCC	own		
 frameworks/opt/telephony	d232bc76701b7f43298f0369c223286b5f5fc05c	selvent12	2026-12-15	Remove the Samsung header from cell broadcast messages	own		
+frameworks/opt/telephony	ec5820e4e9aa5c6f9f28a8c43c2a494882ebe92d	selvent12	2026-12-16	Always leave out the coordinates of Samsung cell broadcast messages	own		
 hardware/lineage/interfaces	050a9ff4646519e65e084073b7611a187a795c8e	Atakan	2026-06-16	health: Introduce V3 interface	cherry-pick	a36ff1d8ad621242b8e0418fa3af1d5ade112bb3	https://github.com/exy2100/android_hardware_lineage_interfaces lineage-23.2
 hardware/lineage/interfaces	87aa5412db0c4e47d472feb714f853502a1d127b	Atakan	2026-06-17	interfaces: Bump health to version 3	cherry-pick	232581d7a904696cea4dfe3f8c65709d630c2996	https://github.com/exy2100/android_hardware_lineage_interfaces lineage-23.2
 hardware/samsung	c1d56bf1425aadead4bd442db8711917814f47c7	borbelyvince	2026-02-02	Add library for sending commands to the tsp	cherry-pick	8d87d7bc65a5e2777c7a8c3c8d730a190839e34d	https://github.com/exy2100/android_hardware_samsung lineage-23.2
@@ -159,6 +160,10 @@ packages/modules/ImsMedia	ad25120b941f29f64491793ee51cf07c832c0651	selvent12	202
 packages/modules/ImsMedia	ab7d6037d69815f4bf1dd01a4df1562af7c64b1e	selvent12	2026-12-13	imsmedia: Stop the playback before the microphone at the end of a call	own		
 packages/modules/ImsMedia	02a64b87df10148ba950cd9d963df276134e9f32	selvent12	2026-12-13	imsmedia: Make the loudspeaker compressor slower and milder	own		
 packages/modules/ImsMedia	ab49b450ce9a9e53994ce40051cf443bfc693810	selvent12	2026-12-15	imsmedia: Fix the cuts in the received call audio	own		
+packages/modules/ImsMedia	ed9330282d10544ff00535ff4666d92863296907	selvent12	2026-12-16	imsmedia: Follow the sender when all the voice frames become late	own		
+packages/modules/ImsMedia	193a0780f50b40c5486ab4186905acfd71ba715a	selvent12	2026-12-16	imsmedia: Fix more cases of late voice frames in a row	own		
+packages/modules/ImsMedia	0a11d9fb223f3fb22c0f55ffb7362e66f45ca225	selvent12	2026-12-16	imsmedia: Make the delay longer when some frames are late all the time	own		
+packages/modules/ImsMedia	b8559850b901f28ed8a4fda1724126e8b8192630	selvent12	2026-12-16	imsmedia: Adapt the delay to longer stalls and make it shorter again	own		
 packages/modules/ImsStack	b3b15619361d83bcc3cb6974657b39b10f314ccd	selvent12	2026-12-12	Ask for one audio frame per packet by default	own		
 packages/services/Telephony	87d58ce1bd7083796c78ad28aed21857f1c96bd0	Macktherealonereally	2026-09-26	Telephony: Start SIM calls in VoIP audio mode with config_use_voip_mode_for_ims	patch file	13dd1e33b7a8080830a61f4eabcba57407fc5d71	https://github.com/Macktherealonereally/galaxy-s21-exynos-lineageos-fixes patches/lineage-telephony/0001-Telephony-Start-SIM-calls-in-VoIP-audio-mode-with-co.patch
 vendor/samsung/o1s	7d6c23d8e33c9330fd9629b3b7a213dd5aceb5b3	Macktherealonereally	2026-09-26	o1s: Import txse4.bin from G991BXXSJHZC2	cherry-pick	b5bc7445aad7040b8e9e580afc77315c77e79583	https://github.com/Macktherealonereally/proprietary_vendor_samsung_o1s pr-txse4

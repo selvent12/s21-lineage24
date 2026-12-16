@@ -64,13 +64,22 @@ We have not compared with a stock phone at the same place.
 | No sound for a whole incoming call | The player gave up when the output stream needed more than 100 ms to start | ImsMedia keeps it and waits |
 | Distorted voice | The network sent 12 voice frames per packet, the jitter buffer held 11 | Limit raised to 15 |
 | Short cuts in the voice | The timestamps of the sender jumped when the call was answered. The frames were then played about 24 ms after they arrived instead of 60 ms, and later ones were dropped | The jitter buffer restores the delay and plays a late frame instead of dropping it (20261215-2) |
+| Voice missing all the time, or for seconds | Packets that stop and start again, or take longer from some moment on, were late for the whole call | The jitter buffer makes the delay longer when frames are late again and again, and shorter when it is not needed (20261216) |
 | Hard gaps for lost packets | The platform AMR decoder cannot hide a lost frame | ImsMedia repeats the last sound and fades it out (20261215-2) |
 | Extra delay | We offered `maxptime` 240 ms | ImsStack now offers 20 ms |
 
 With the larger limit and the new `maxptime`, a later test call dropped no
-frames, but other calls on build 20261215 still did: 48 in a 6 minute call with
-one packet lost by the network. The two fixes of 20261215-2 have only been
-tested in a simulation of that call, with 116 dropped frames before and 1 after.
+frames, but other calls did. In two calls between the S21 and a Galaxy M21 the
+S21 dropped 1480 of 6666 (20261215-2) and 967 of 8536 frames, although the
+network lost none. From the counters in the log, the packets seem to have
+stopped for about 240 ms every 0.73 s. The code of AOSP loses a similar part in a
+simulation: without silence frames it makes the delay longer only when more than
+35 % of the voice is dropped.
+
+A call on 20261216 had the same pattern. The phone dropped 33 frames until it had
+adapted and then none for more than a minute; 39 of 4250 in the whole call. The
+network lost another 204 frames, which the phone can only hide.
+
 At the end of each call the log has a line with the result:
 
 ```

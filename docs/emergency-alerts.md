@@ -1,7 +1,7 @@
 # Emergency alerts (RO-Alert, cell broadcast)
 
 **Build 20261215 and older ones do not show emergency alerts.** Update to
-20261215-2 or newer. The fix has not yet been confirmed with a real alert, so
+20261216 or newer. The fix has not yet been confirmed with a real alert, so
 keep another phone that receives them.
 
 ## What happened
@@ -35,13 +35,14 @@ problem: look for the lines above in the log after an alert.
 
 `RILUtils.removeSamsungCellBroadcastHeader()` in `frameworks/opt/telephony`
 removes the header when the two lengths match the size of the data. Messages
-without the header are not changed. Coordinates of messages in the GSM format
-are dropped, so such an alert is shown without checking the area.
+without the header are not changed. The coordinates are
+left out, so an alert is always shown, without checking the area.
 
 ## What was tested
 
 A made-up alert of 10 pages with the header, given to the cell broadcast service
 on the phone: the same errors as above without the fix, the complete text with
-it. Not tested: a real alert, its sound, and the notification on the screen.
+it. This was done with the first version of the fix; since then only the handling
+of the coordinates has changed. Not tested: a real alert, its sound, and the notification on the screen.
 
 Nothing of this is a replacement for a phone that you know receives alerts.

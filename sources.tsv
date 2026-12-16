@@ -18,12 +18,12 @@ packages/apps/OpenEUICC	https://github.com/estkme-group/openeuicc	master	fc929d7
 prebuilts/openeuicc-deps	https://gitea.angry.im/PeterCxy/android_prebuilts_openeuicc-deps	master	540216793010cabc49782bd01844cd8dd28a4c7c	unchanged	0
 device/lineage/sepolicy	https://github.com/LineageOS/android_device_lineage_sepolicy	lineage-24.0	ec34e80ff90968be50c1dda510f2614c457c133b	f186972025b229e8eaf3f38c36b7bbee56022356	1
 external/wpa_supplicant_8	https://github.com/LineageOS/android_external_wpa_supplicant_8	lineage-24.0	4d70ee052a9f65038a24ec7ea2f2bb3f92b17277	12a8b6e4b3882d24bfe55aad832bebb31f2daa0b	1
-frameworks/opt/telephony	https://github.com/LineageOS/android_frameworks_opt_telephony	lineage-24.0	3e3411c08a55b32f42dd5d7cbcd10bc33c12f705	d232bc76701b7f43298f0369c223286b5f5fc05c	3
+frameworks/opt/telephony	https://github.com/LineageOS/android_frameworks_opt_telephony	lineage-24.0	3e3411c08a55b32f42dd5d7cbcd10bc33c12f705	ec5820e4e9aa5c6f9f28a8c43c2a494882ebe92d	4
 hardware/lineage/interfaces	https://github.com/LineageOS/android_hardware_lineage_interfaces	lineage-24.0	35a8a23815eb3fdca81714208211ed6bd133c1ea	87aa5412db0c4e47d472feb714f853502a1d127b	2
 lineage-sdk	https://github.com/LineageOS/android_lineage-sdk	lineage-24.0	0c3ed29629222a4790dc861c67dd21c15615353f	ac77c998dc98730266add7421b12673fd969f3f5	2
 packages/apps/Settings	https://github.com/LineageOS/android_packages_apps_Settings	lineage-24.0	43296e921508de6d1152c3b44d736bd528d09ff3	8912099225e12686ea4ac6948f137922668d0ab1	1
 packages/services/Telephony	https://github.com/LineageOS/android_packages_services_Telephony	lineage-24.0	ba9e999ccc7b9d710ec8e887d201688e99521684	87d58ce1bd7083796c78ad28aed21857f1c96bd0	1
-packages/modules/ImsMedia	https://github.com/LineageOS/android_packages_modules_ImsMedia	lineage-24.0	aa3e6c5f070238cae1ec05d9997e6ac021a1e22e	ab49b450ce9a9e53994ce40051cf443bfc693810	8
+packages/modules/ImsMedia	https://github.com/LineageOS/android_packages_modules_ImsMedia	lineage-24.0	aa3e6c5f070238cae1ec05d9997e6ac021a1e22e	b8559850b901f28ed8a4fda1724126e8b8192630	12
 packages/modules/ImsStack	https://github.com/LineageOS/android_packages_modules_ImsStack	lineage-24.0	473390b941c68e47feada8f0f59a52fe874b00a5	b3b15619361d83bcc3cb6974657b39b10f314ccd	1
 frameworks/base	https://github.com/LineageOS/android_frameworks_base	lineage-24.0	2b6dce09677a79238196ffb0dbb7d1ccd8243abe	ca45ceb41e6c0c5414a2fd71b52650719bc172af	2
 system/librustutils	https://android.googlesource.com/platform/system/librustutils	android-17.0.0_r1	7fbb3e4aaf608e51eaa210cf6ba94df5cb782bbc	af3d9d0ecb8f09188748272491d2d5744291a882	1
