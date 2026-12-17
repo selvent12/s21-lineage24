@@ -10,6 +10,7 @@ device/samsung/o1s	68da97f98f81a06d782db3114fd5113c73858364	Macktherealonereally
 device/samsung/o1s	83b76cbacffd0c4ee0bbaaffe97c159f043e0749	selvent12	2026-12-11	o1s: Import hardware/samsung into the vendor namespace	own		
 device/samsung/o1s	d64fb8ca09e5125b8bc2482326ce930e04e22371	selvent12	2026-12-12	o1s: Set the Soundbooster blob's SONAME to its new file name	own		
 device/samsung/o1s	1ecb08f85d4d06b746d2d3315fc68ebecc89b241	selvent12	2026-12-13	o1s: Use a higher default density on external monitors	own		
+device/samsung/o1s	b9c8750402c12ed3c52b3b2653a8aac929dd8578	selvent12	2026-12-17	o1s: Make auto brightness brighter indoors and steadier in the dark	own		
 device/samsung/universal2100-common	258ba7d15ad1150975c5b48c54720806b302301f	Macktherealonereally	2026-09-25	exynos2100: Add lineage.dependencies	cherry-pick	f302406a99a020ea9857c6ca22304e88e77eba56	https://github.com/Macktherealonereally/android_device_samsung_universal2100-common backup-2026-09-30/release
 device/samsung/universal2100-common	e0139108e90e89c6067a51ff4eaa5b0087478c4d	Macktherealonereally	2026-09-25	exynos2100: sepolicy: Drop rule for undefined epic_service	cherry-pick	a839f9e7db0663dfaa65a61e0083450a4c936cd4	https://github.com/Macktherealonereally/android_device_samsung_universal2100-common backup-2026-09-30/release
 device/samsung/universal2100-common	507d06b21f9f57e2a0d37a9934d68b5f2b8f91ec	Macktherealonereally	2026-09-25	exynos2100: sepolicy: Drop SBWC decompressor policy	cherry-pick	5b27c4a54731169526c31144af4a2c2973cf34b3	https://github.com/Macktherealonereally/android_device_samsung_universal2100-common backup-2026-09-30/release
@@ -164,7 +165,9 @@ packages/modules/ImsMedia	ed9330282d10544ff00535ff4666d92863296907	selvent12	202
 packages/modules/ImsMedia	193a0780f50b40c5486ab4186905acfd71ba715a	selvent12	2026-12-16	imsmedia: Fix more cases of late voice frames in a row	own		
 packages/modules/ImsMedia	0a11d9fb223f3fb22c0f55ffb7362e66f45ca225	selvent12	2026-12-16	imsmedia: Make the delay longer when some frames are late all the time	own		
 packages/modules/ImsMedia	b8559850b901f28ed8a4fda1724126e8b8192630	selvent12	2026-12-16	imsmedia: Adapt the delay to longer stalls and make it shorter again	own		
+packages/modules/ImsMedia	990399d2a97ff623ec53242d3e9297694de2bea6	selvent12	2026-12-17	imsmedia: Fix the limits of the jitter buffer size	own		
 packages/modules/ImsStack	b3b15619361d83bcc3cb6974657b39b10f314ccd	selvent12	2026-12-12	Ask for one audio frame per packet by default	own		
+packages/modules/ImsStack	6af4089e9c4fd1f474b5c3684b92f99fd93e45a2	selvent12	2026-12-17	ImsStack: Fix lost registration state after a quick service restart	own		
 packages/services/Telephony	87d58ce1bd7083796c78ad28aed21857f1c96bd0	Macktherealonereally	2026-09-26	Telephony: Start SIM calls in VoIP audio mode with config_use_voip_mode_for_ims	patch file	13dd1e33b7a8080830a61f4eabcba57407fc5d71	https://github.com/Macktherealonereally/galaxy-s21-exynos-lineageos-fixes patches/lineage-telephony/0001-Telephony-Start-SIM-calls-in-VoIP-audio-mode-with-co.patch
 vendor/samsung/o1s	7d6c23d8e33c9330fd9629b3b7a213dd5aceb5b3	Macktherealonereally	2026-09-26	o1s: Import txse4.bin from G991BXXSJHZC2	cherry-pick	b5bc7445aad7040b8e9e580afc77315c77e79583	https://github.com/Macktherealonereally/proprietary_vendor_samsung_o1s pr-txse4
 vendor/samsung/o1s	2f6e1f49bad14eabcecef3d7efae500570e898ed	selvent12	2026-12-11	o1s: Rename the Soundbooster blob module	own		

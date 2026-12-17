@@ -65,6 +65,7 @@ We have not compared with a stock phone at the same place.
 | Distorted voice | The network sent 12 voice frames per packet, the jitter buffer held 11 | Limit raised to 15 |
 | Short cuts in the voice | The timestamps of the sender jumped when the call was answered. The frames were then played about 24 ms after they arrived instead of 60 ms, and later ones were dropped | The jitter buffer restores the delay and plays a late frame instead of dropping it (20261215-2) |
 | Voice missing all the time, or for seconds | Packets that stop and start again, or take longer from some moment on, were late for the whole call | The jitter buffer makes the delay longer when frames are late again and again, and shorter when it is not needed (20261216) |
+| Voice late for a long time | The jitter buffer could grow over its maximum when two corrections came together | It keeps to its limits (20261217; tested on the PC, where the old code went over the maximum in 108 of 144 simulated cases) |
 | Hard gaps for lost packets | The platform AMR decoder cannot hide a lost frame | ImsMedia repeats the last sound and fades it out (20261215-2) |
 | Extra delay | We offered `maxptime` 240 ms | ImsStack now offers 20 ms |
 
@@ -114,13 +115,14 @@ seconds, without a restart.
 Android turned mobile data off when the second SIM appeared. Choose the SIM for
 mobile data in the settings.
 
-**Known problem:** on our Galaxy M21 build, which has the same code, SIM 2
+**Known problem before build 20261217:** on our Galaxy M21 build, which has the same code, SIM 2
 registered with the network after both SIMs were inserted with the phone on, but
 Android was not told. Calls from SIM 2 then went over the old network (2G/3G)
 instead of VoLTE or Wi-Fi. A restart fixed it. The cause is the timing when the
 IMS service of a slot stops and starts again quickly, so it can happen on the
-S21 too. A fix is written, but it is not in build 20261216 and not tested yet.
-With this build, restart the phone after you insert or change a SIM.
+S21 too. Build 20261217 has the fix. On the M21 both SIMs registered every time
+after it, but the exact timing was not caught again, and the S21 has not been
+tested. With older builds, restart the phone after you insert or change a SIM.
 
 ## Limits
 

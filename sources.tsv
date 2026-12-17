@@ -1,5 +1,5 @@
 project	repository	branch	base_commit	head_commit	local_commits
-device/samsung/o1s	https://github.com/exy2100/android_device_samsung_o1s	lineage-23.2	535bf3ea53c3ea2aef255e946b5562f9c0341021	1ecb08f85d4d06b746d2d3315fc68ebecc89b241	10
+device/samsung/o1s	https://github.com/exy2100/android_device_samsung_o1s	lineage-23.2	535bf3ea53c3ea2aef255e946b5562f9c0341021	b9c8750402c12ed3c52b3b2653a8aac929dd8578	11
 device/samsung/universal2100-common	https://github.com/exy2100/android_device_samsung_universal2100-common	lineage-23.2	e12db82376c851d2cbfbcb4b6e8ec258c86ee236	1d1f26782d7877ca3b1b6235419f4731097f4927	71
 kernel/samsung/universal2100	https://github.com/exy2100/android_kernel_samsung_universal2100	lineage-23.2	34237952ad8c476c274856c997f7c6e4e92a9946	79f5d5c1ce04679b237464d057b04aa8282236c9	13
 vendor/samsung/o1s	https://github.com/exy2100/proprietary_vendor_samsung_o1s	lineage-23.2	fcc9ba11c05d23706a4bf89fee6deb1a0ff67342	a04cf721b486eb0689dc069fcd7c21265e0074d8	5
@@ -23,8 +23,8 @@ hardware/lineage/interfaces	https://github.com/LineageOS/android_hardware_lineag
 lineage-sdk	https://github.com/LineageOS/android_lineage-sdk	lineage-24.0	0c3ed29629222a4790dc861c67dd21c15615353f	ac77c998dc98730266add7421b12673fd969f3f5	2
 packages/apps/Settings	https://github.com/LineageOS/android_packages_apps_Settings	lineage-24.0	43296e921508de6d1152c3b44d736bd528d09ff3	8912099225e12686ea4ac6948f137922668d0ab1	1
 packages/services/Telephony	https://github.com/LineageOS/android_packages_services_Telephony	lineage-24.0	ba9e999ccc7b9d710ec8e887d201688e99521684	87d58ce1bd7083796c78ad28aed21857f1c96bd0	1
-packages/modules/ImsMedia	https://github.com/LineageOS/android_packages_modules_ImsMedia	lineage-24.0	aa3e6c5f070238cae1ec05d9997e6ac021a1e22e	b8559850b901f28ed8a4fda1724126e8b8192630	12
-packages/modules/ImsStack	https://github.com/LineageOS/android_packages_modules_ImsStack	lineage-24.0	473390b941c68e47feada8f0f59a52fe874b00a5	b3b15619361d83bcc3cb6974657b39b10f314ccd	1
+packages/modules/ImsMedia	https://github.com/LineageOS/android_packages_modules_ImsMedia	lineage-24.0	aa3e6c5f070238cae1ec05d9997e6ac021a1e22e	990399d2a97ff623ec53242d3e9297694de2bea6	13
+packages/modules/ImsStack	https://github.com/LineageOS/android_packages_modules_ImsStack	lineage-24.0	473390b941c68e47feada8f0f59a52fe874b00a5	6af4089e9c4fd1f474b5c3684b92f99fd93e45a2	2
 frameworks/base	https://github.com/LineageOS/android_frameworks_base	lineage-24.0	2b6dce09677a79238196ffb0dbb7d1ccd8243abe	ca45ceb41e6c0c5414a2fd71b52650719bc172af	2
 system/librustutils	https://android.googlesource.com/platform/system/librustutils	android-17.0.0_r1	7fbb3e4aaf608e51eaa210cf6ba94df5cb782bbc	af3d9d0ecb8f09188748272491d2d5744291a882	1
 packages/services/Telecomm	https://github.com/LineageOS/android_packages_services_Telecomm	lineage-24.0	d75099ec2298dff41dd7607c667344990c52e044	57253b1c0f0bfdd8892cade5e3c6855a00787e86	1

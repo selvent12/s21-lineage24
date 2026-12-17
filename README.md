@@ -16,7 +16,7 @@ It has been tested on **one phone with one operator**. We publish it to get feed
 
 ## Status
 
-The current build is **20261216**. It improves the [call sound](docs/modem-and-ims.md#other-call-fixes) again and has the fix for [emergency alerts](docs/emergency-alerts.md); everything else is the same as in build 20261215. It starts after an update from build 20261215-2 without erasing data, and the Google apps stayed. **Most of the tests below were made on the development builds before it** and are being repeated now.
+The current build is **20261217**. It changes the automatic brightness, has a fix for phones with two SIMs and a smaller one for the [call sound](docs/modem-and-ims.md#other-call-fixes); everything else is the same as in build 20261216. It starts after an update from build 20261216 without erasing data, and the Google apps stayed. **The calls have not been checked in the log on this build yet. Most of the tests below were made on earlier builds.**
 
 | Feature | State |
 | --- | --- |
@@ -24,13 +24,13 @@ The current build is **20261216**. It improves the [call sound](docs/modem-and-i
 | VoLTE, incoming and outgoing (Vodafone RO) | works; longest call 67 min |
 | Wi-Fi calling, incoming and outgoing (Vodafone RO) | works |
 | Call waiting, hold and swap over IMS | worked in one test |
-| VoLTE call continues on 2G (SRVCC) | worked in three calls, one of them on this build; see [modem notes](docs/modem-and-ims.md) |
+| VoLTE call continues on 2G (SRVCC) | worked in three calls, one of them on build 20261215; see [modem notes](docs/modem-and-ims.md) |
 | Sound of received calls | earlier builds lost up to 22 % of the voice in some calls; under 1 % in the two calls checked on 20261216 (2 and 1.5 minutes) |
 | Emergency alerts (RO-Alert, cell broadcast) | **broken up to build 20261215**; fixed since, checked with a made-up message but not yet with a real alert |
 | SMS over IMS | works on Vodafone RO; messages from one Orange phone did not arrive, cause unknown |
 | Two physical SIMs (both Vodafone RO) | works in a first test on 20261216: calls in both directions and received SMS on both SIMs; see [two SIMs](docs/modem-and-ims.md#two-sims) |
 | Call volume, earpiece and loudspeaker | fixed, judged by ear; see [volume notes](docs/call-volume.md) |
-| Automatic choice of the call tuning (narrowband/wideband) | works for outgoing calls; some incoming HD calls kept the narrowband tuning, changed in this build, not yet confirmed |
+| Automatic choice of the call tuning (narrowband/wideband) | works for outgoing calls; some incoming HD calls kept the narrowband tuning, changed in build 20261215, not yet confirmed |
 | USB-C to HDMI, desktop mode, USB mouse | works at 1080p60 and 1440p60 through a Baseus hub; see [display notes](docs/external-display.md) |
 | Cameras: photos on all lenses, 1080p and 4K video | works in short clips (up to 11 s), hardware H.264 encoder; longer recordings not tested |
 | Fingerprint, speakers, Bluetooth music, rotation, proximity | works |
@@ -38,8 +38,8 @@ The current build is **20261216**. It improves the [call sound](docs/modem-and-i
 | NFC | detects a bank card; payments not tested |
 | Fast charging by cable | works |
 | Wireless charging | works in fast mode on a 10 W pad, about 7 W received; 15 W pads not tested |
-| GPS | works, 45 min of navigation; GPS and GLONASS only. This build should also use Galileo and BeiDou; that worked when tried by hand |
-| Automatic brightness | seems to work |
+| GPS | works, 45 min of navigation; GPS and GLONASS only. Builds since 20261215 should also use Galileo and BeiDou; that worked when tried by hand |
+| Automatic brightness | new curve in 20261217: brighter indoors, steadier in the dark; the curve was tried on the phone before the build, the steadiness is new and not judged yet |
 | 5G | NSA connection seen; not tested further |
 
 ### Not tested
@@ -59,7 +59,7 @@ The current build is **20261216**. It improves the [call sound](docs/modem-and-i
 
 ### Known problems
 
-- If you insert or change SIMs while the phone is on, one SIM may stay without VoLTE and Wi-Fi calling until you restart the phone. We have not seen this on the S21, but it happened on our Galaxy M21 build, which has the same code. A fix is written and will be in the next build. See [two SIMs](docs/modem-and-ims.md#two-sims).
+- Builds before 20261217: if you insert or change SIMs while the phone is on, one SIM may stay without VoLTE and Wi-Fi calling until you restart the phone. We have not seen this on the S21, but it happened on our Galaxy M21 build, which has the same code. Build 20261217 has the fix, tested on the M21 only. See [two SIMs](docs/modem-and-ims.md#two-sims).
 - Three problems have a fix since build 20261215 that is **not yet confirmed**. Please report if you still see them:
   - With a Bluetooth headset, a call started on the earpiece. Workaround: tap the audio button in the call screen and choose the headset; the Phone app asks for the "Nearby devices" permission the first time.
   - The on-screen keyboard did not open in an app whose window was moved from the monitor to the phone. Workaround: close the app from the recent apps and open it again.
