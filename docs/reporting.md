@@ -52,5 +52,6 @@ Read through the result, or post only the lines around the problem.
 4. SMS in both directions
 5. A WhatsApp call after a normal call
 6. Calls through a Bluetooth headset
+7. With two SIMs and Wi-Fi off: call one SIM during a call on the other
 
 **Never call emergency numbers to test.**

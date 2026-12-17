@@ -86,15 +86,51 @@ At the end of each call the log has a line with the result:
 [Stop] concealed frames[..], cut samples[..], underruns[..]
 ```
 
+## Two SIMs
+
+Tested on 17 December 2026 with build 20261216 and two physical SIMs, both
+Vodafone RO. Both were inserted with the phone on and were ready in about 15
+seconds, without a restart.
+
+| Test | SIM 1 | SIM 2 |
+| --- | --- | --- |
+| Registered for calls (IMS) | Wi-Fi, then LTE | Wi-Fi, then LTE |
+| Outgoing call rings, Wi-Fi on | yes | yes |
+| Incoming call rings, Wi-Fi on | yes | yes |
+| Outgoing call rings, Wi-Fi off | yes | yes |
+| Incoming call rings, Wi-Fi off | yes | yes |
+| SMS received | yes | yes |
+
+- SIM 2 was already on LTE during all of its calls, also with Wi-Fi on.
+- A call to SIM 2 came in during a conversation on SIM 1. That conversation
+  lasted 225 seconds and went on without losing a packet. SIM 1 was on Wi-Fi at
+  that time.
+- After Wi-Fi was turned off, SIM 1 was registered on LTE again in 2 to 3 seconds.
+- Except for that conversation, the calls ended before anyone answered, so the
+  sound on SIM 2 has not been checked.
+- Not tested: a call on one SIM during a call on the other with Wi-Fi off, and
+  sending SMS.
+
+Android turned mobile data off when the second SIM appeared. Choose the SIM for
+mobile data in the settings.
+
+**Known problem:** on our Galaxy M21 build, which has the same code, SIM 2
+registered with the network after both SIMs were inserted with the phone on, but
+Android was not told. Calls from SIM 2 then went over the old network (2G/3G)
+instead of VoLTE or Wi-Fi. A restart fixed it. The cause is the timing when the
+IMS service of a slot stops and starts again quickly, so it can happen on the
+S21 too. A fix is written, but it is not in build 20261216 and not tested yet.
+With this build, restart the phone after you insert or change a SIM.
+
 ## Limits
 
-- Tested only with Vodafone RO and one SIM.
+- Tested only with Vodafone RO.
 - **Emergency calls have not been tested.** From reading the code, Android tries
   them over IMS (VoLTE) first while the IMS service is ready, and should fall
   back to 2G if that fails. The fallback has never run on this phone and may
   take several seconds. The preference sent to the modem asks for
   circuit-switched emergency calls, but it does not change Android's choice.
-- Not tested: video calls, two SIMs, and calls that move between Wi-Fi and LTE.
+- Not tested: video calls, and calls that move between Wi-Fi and LTE.
 
 ## Checking it on your phone
 

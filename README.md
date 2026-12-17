@@ -28,6 +28,7 @@ The current build is **20261216**. It improves the [call sound](docs/modem-and-i
 | Sound of received calls | earlier builds lost up to 22 % of the voice in some calls; under 1 % in the two calls checked on 20261216 (2 and 1.5 minutes) |
 | Emergency alerts (RO-Alert, cell broadcast) | **broken up to build 20261215**; fixed since, checked with a made-up message but not yet with a real alert |
 | SMS over IMS | works on Vodafone RO; messages from one Orange phone did not arrive, cause unknown |
+| Two physical SIMs (both Vodafone RO) | works in a first test on 20261216: calls in both directions and received SMS on both SIMs; see [two SIMs](docs/modem-and-ims.md#two-sims) |
 | Call volume, earpiece and loudspeaker | fixed, judged by ear; see [volume notes](docs/call-volume.md) |
 | Automatic choice of the call tuning (narrowband/wideband) | works for outgoing calls; some incoming HD calls kept the narrowband tuning, changed in this build, not yet confirmed |
 | USB-C to HDMI, desktop mode, USB mouse | works at 1080p60 and 1440p60 through a Baseus hub; see [display notes](docs/external-display.md) |
@@ -45,7 +46,8 @@ The current build is **20261216**. It improves the [call sound](docs/modem-and-i
 
 - Emergency calls
 - Operators other than Vodafone RO (Orange RO and Digi RO are next)
-- Two active SIMs, eSIM, roaming, video calls
+- eSIM, roaming, video calls
+- With two SIMs: a call on one SIM during a call on the other with Wi-Fi off, a longer conversation on SIM 2, sending SMS
 - Echo at the other side with the loudspeaker at maximum
 - NFC payments
 - Sound over HDMI: the stream runs, nobody has listened to it yet
@@ -57,6 +59,7 @@ The current build is **20261216**. It improves the [call sound](docs/modem-and-i
 
 ### Known problems
 
+- If you insert or change SIMs while the phone is on, one SIM may stay without VoLTE and Wi-Fi calling until you restart the phone. We have not seen this on the S21, but it happened on our Galaxy M21 build, which has the same code. A fix is written and will be in the next build. See [two SIMs](docs/modem-and-ims.md#two-sims).
 - Three problems have a fix since build 20261215 that is **not yet confirmed**. Please report if you still see them:
   - With a Bluetooth headset, a call started on the earpiece. Workaround: tap the audio button in the call screen and choose the headset; the Phone app asks for the "Nearby devices" permission the first time.
   - The on-screen keyboard did not open in an app whose window was moved from the monitor to the phone. Workaround: close the app from the recent apps and open it again.
