@@ -16,7 +16,7 @@ It has been tested on **one phone with one operator**. We publish it to get feed
 
 ## Status
 
-The current build is **20261217**. It changes the automatic brightness, has a fix for phones with two SIMs and a smaller one for the [call sound](docs/modem-and-ims.md#other-call-fixes); everything else is the same as in build 20261216. It starts after an update from build 20261216 without erasing data, and the Google apps stayed. **The calls have not been checked in the log on this build yet. Most of the tests below were made on earlier builds.**
+The current build is **20261217**. It changes the automatic brightness, has a fix for phones with two SIMs and a smaller one for the [call sound](docs/modem-and-ims.md#other-call-fixes); everything else is the same as in build 20261216. It starts after an update from build 20261216 without erasing data, and the Google apps stayed. One short outgoing HD call (15 seconds, with the loudspeaker turned on and off) was checked in the log on this build: no voice frame was dropped. **Longer and incoming calls have not been checked on it, and most of the tests below were made on earlier builds.**
 
 | Feature | State |
 | --- | --- |
