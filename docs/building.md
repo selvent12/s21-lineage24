@@ -47,7 +47,7 @@
    ../s21-lineage24/scripts/make-keys.sh . ~/.android-certs
    ```
 
-5. Sign the build. The installable zip ends up in `../signed`:
+5. Sign the build. The installable zip, `recovery`, `vbmeta` and their `SHA256SUMS` end up in `../signed`. The script stops if an app still has a public test key:
 
    ```
    ../s21-lineage24/scripts/sign.sh . ~/.android-certs ../signed

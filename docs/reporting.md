@@ -41,7 +41,10 @@ post. This hides long numbers, but not everything:
 sed -E 's/[0-9]{7,}/XXXXXXX/g' log.txt > log-clean.txt
 ```
 
-Read through the result, or post only the lines around the problem.
+It does not hide numbers written with spaces or dashes, MAC addresses, Wi-Fi
+names, e-mail addresses, the SIP addresses of the calls (`sip:...`, `tel:...`)
+or location coordinates. Read through the result, or post only the lines around
+the problem.
 
 ## Useful tests
 

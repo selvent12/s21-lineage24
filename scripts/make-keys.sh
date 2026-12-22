@@ -4,16 +4,21 @@
 set -euo pipefail
 TOP=$(cd "${1:?usage: make-keys.sh <source directory> <key directory>}" && pwd); KEYS=${2:?missing key directory}
 META=$TOP/out/target/product/o1s/obj/PACKAGING/target_files_intermediates/lineage_o1s-target_files/META
-umask 077; mkdir -p "$KEYS"; cd "$KEYS"
+umask 077; mkdir -p "$KEYS"; chmod 700 "$KEYS"; cd "$KEYS"
+# The private key in the clear must not stay behind when the script stops
+trap 'rm -f .tmp.pem' EXIT
 make_key() { # name, bits, "pem" to keep the APEX payload key
-    [ -e "$1.pk8" ] && return
+    # A complete key is kept. A key that was cut off by an earlier run is made again.
+    if [ -s "$1.pk8" ] && [ -s "$1.x509.pem" ] && { [ "${3:-}" != pem ] || [ -s "$1.pem" ]; }; then return; fi
+    rm -f "$1.pk8" "$1.x509.pem" "$1.pem"
     openssl genrsa -f4 "$2" 2>/dev/null > .tmp.pem
     openssl req -new -x509 -sha256 -key .tmp.pem -out "$1.x509.pem" -days 10000 -subj "/CN=$1"
-    openssl pkcs8 -in .tmp.pem -topk8 -outform DER -out "$1.pk8" -nocrypt
+    openssl pkcs8 -in .tmp.pem -topk8 -outform DER -out "$1.pk8.tmp" -nocrypt
     if [ "${3:-}" = pem ]; then mv .tmp.pem "$1.pem"; else rm .tmp.pem; fi
+    mv "$1.pk8.tmp" "$1.pk8"
 }
 for k in releasekey platform shared media networkstack nfc bluetooth sdk_sandbox; do make_key $k 2048; done
-for k in $(grep -v PRESIGNED "$META/apexkeys.txt" | sed -E 's/^name="([^"]*)\.apex".*/\1/'); do make_key "$k" 4096 pem; done
+while read -r k; do make_key "$k" 4096 pem; done < <(grep -v PRESIGNED "$META/apexkeys.txt" | sed -E 's/^name="([^"]*)\.apex".*/\1/')
 # Certificates of the apps inside the APEX modules
-for k in $(grep -oE 'certificate="packages/modules/[^"]*/com\.android\.[^"]*\.x509\.pem"' "$META/apkcerts.txt" | sed -E 's#.*/(.*)\.x509\.pem"#\1#' | grep -v testapp | sort -u); do make_key "$k" 4096; done
+while read -r k; do make_key "$k" 4096; done < <(grep -oE 'certificate="packages/modules/[^"]*/com\.android\.[^"]*\.x509\.pem"' "$META/apkcerts.txt" | sed -E 's#.*/(.*)\.x509\.pem"#\1#' | grep -v testapp | sort -u)
 echo "$(ls *.pk8 | wc -l) keys in $KEYS"

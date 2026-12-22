@@ -48,6 +48,6 @@ From any other ROM, or from a build that you made yourself, format data first.
   for p in efs sec_efs cpefs persistent; do adb pull /dev/block/by-name/$p $p.img; done
   ```
 
-  Keep the files in a safe place and never share them.
+  Keep the files in a safe place and never share them. Then turn *Rooted debugging* and *USB debugging* off again: with them on, anyone with your unlocked phone and a cable gets full access.
 - Raise the call volume during a call, once on the earpiece and once on the loudspeaker. It starts low.
 - Something does not work? See [how to report and take logs](reporting.md).
