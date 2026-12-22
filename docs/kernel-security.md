@@ -10,7 +10,19 @@ Last check: 2026-12-22.
 
 | CVE | Name | What | Since build |
 |---|---|---|---|
-| CVE-2026-43499 | GhostLock | Use after free in the PI futexes (`kernel/locking/rtmutex.c`). Any app can reach it, and public exploits for Android exist. We took the upstream fix `3bfdc63936dd` together with its follow-up `40a25d59e85b`, without which the first fix can crash the kernel. | next build after 20261217 (not released yet) |
+| CVE-2026-43499 | GhostLock | Use after free in the PI futexes (`kernel/locking/rtmutex.c`). Any app can reach it, and public exploits for Android exist. We took the upstream fix `3bfdc63936dd` together with its follow-up `40a25d59e85b`, without which the first fix can crash the kernel. | 20261222 |
+
+## Used in attacks on Android, already fixed in 5.4.302
+
+We checked in the source that the fix is there.
+
+| CVE | What |
+|---|---|
+| CVE-2025-38352 | Race in the CPU timers (`posix-cpu-timers`) |
+| CVE-2024-53104 | USB cameras (`uvcvideo`) |
+| CVE-2024-50302 | HID devices |
+| CVE-2024-53150, CVE-2024-53197 | USB sound devices |
+| CVE-2024-36971 | Network routes (`dst_negative_advice`) |
 
 ## Affected, not fixed
 

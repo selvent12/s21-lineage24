@@ -66,6 +66,7 @@ We have not compared with a stock phone at the same place.
 | Short cuts in the voice | The timestamps of the sender jumped when the call was answered. The frames were then played about 24 ms after they arrived instead of 60 ms, and later ones were dropped | The jitter buffer restores the delay and plays a late frame instead of dropping it (20261215-2) |
 | Voice missing all the time, or for seconds | Packets that stop and start again, or take longer from some moment on, were late for the whole call | The jitter buffer makes the delay longer when frames are late again and again, and shorter when it is not needed (20261216) |
 | Voice late for a long time | The jitter buffer could grow over its maximum when two corrections came together | It keeps to its limits (20261217; tested on the PC, where the old code went over the maximum in 108 of 144 simulated cases) |
+| Voice late for up to 20 s after the loudspeaker is turned on or off | When the output is opened again, the received voice piles up for 0.2 to 0.3 s and was played late, the delay only got shorter frame by frame | These frames are skipped at once (20261222; first on our Galaxy M21 build) |
 | Hard gaps for lost packets | The platform AMR decoder cannot hide a lost frame | ImsMedia repeats the last sound and fades it out (20261215-2) |
 | Extra delay | We offered `maxptime` 240 ms | ImsStack now offers 20 ms |
 
@@ -111,6 +112,13 @@ seconds, without a restart.
   sound on SIM 2 has not been checked.
 - Not tested: a call on one SIM during a call on the other with Wi-Fi off, and
   sending SMS.
+
+**Call tuning with two SIMs (20261222):** the audio HAL has one setting for
+the band (narrowband or wideband) for both SIMs. A call ringing on one SIM
+during a conversation on the other set the band of the ringing call, and the
+band was not set back when that call ended. The band now comes from the active
+call on either SIM, and from a ringing call only when no call is active. Checked
+in a code review, **not yet tested on the phone**.
 
 Android turned mobile data off when the second SIM appeared. Choose the SIM for
 mobile data in the settings.

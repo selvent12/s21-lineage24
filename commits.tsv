@@ -179,3 +179,8 @@ frameworks/base	30cf668cdf69fb5ab49d3ceec46bc2c5f5c674d8	selvent12	2026-12-14	Zy
 frameworks/base	ca45ceb41e6c0c5414a2fd71b52650719bc172af	selvent12	2026-12-14	ImeFocusController: Use the IME instance of the window's display	own		
 system/librustutils	af3d9d0ecb8f09188748272491d2d5744291a882	selvent12	2026-12-14	cap: Don't fail on capabilities the kernel doesn't know	own		
 packages/services/Telecomm	57253b1c0f0bfdd8892cade5e3c6855a00787e86	selvent12	2026-12-14	CallAudioRouteController: Drop a stale EXIT_PENDING_ROUTE	own		
+device/samsung/universal2100-common	91d5dc37704a48113d7fed47c39496c324ed7ed4	selvent12	2026-12-22	ImsModemBridge: Keep the band of the active call with two SIMs	own		
+packages/modules/ImsMedia	b4e892c167d370182fee742c87f4bcfae1916e25	selvent12	2026-12-17	imsmedia: Skip the frames of a stalled output	own		
+packages/modules/ImsMedia	d6dc2cb6f43eaeba458e0d9cc6d9dd03ce699469	selvent12	2026-12-22	imsmedia: Harden the jitter buffer and the AMR decoder output	own		
+frameworks/opt/telephony	4115ffe5dd787196883b6ff9265d12383096ebed	selvent12	2026-12-22	Add tests for the removal of the Samsung cell broadcast header	own		
+kernel/samsung/universal2100	d2e1e691a46e0bf06cfff9624430cc49cfefeb6a	selvent12	2026-12-22	rtmutex: Use waiter::task instead of current in remove_waiter()	cherry-pick, adapted	3bfdc63936dd4773109b7b8c280c0f3b5ae7d349 40a25d59e85b3c8709ac2424d44f65610467871e	https://github.com/torvalds/linux master

@@ -16,7 +16,7 @@ It has been tested on **one phone with one operator**. We publish it to get feed
 
 ## Status
 
-The current build is **20261217**. It changes the automatic brightness, has a fix for phones with two SIMs and a smaller one for the [call sound](docs/modem-and-ims.md#other-call-fixes); everything else is the same as in build 20261216. It starts after an update from build 20261216 without erasing data, and the Google apps stayed. One short outgoing HD call (15 seconds, with the loudspeaker turned on and off) was checked in the log on this build: no voice frame was dropped. **Longer and incoming calls have not been checked on it, and most of the tests below were made on earlier builds.**
+The current build is **20261222**. The voice comes back at once after the loudspeaker is turned on or off, the kernel has the fix for the GhostLock security bug ([kernel security](docs/kernel-security.md)), and with two SIMs a call ringing on one SIM no longer changes the [call tuning](docs/modem-and-ims.md#two-sims) of a conversation on the other. Everything else is the same as in build 20261217. It starts after an update from build 20261217 without erasing data. One outgoing VoLTE call of 4 min 20 s, with the loudspeaker turned on and off, was made on this build: the voice came back at once, without cuts or echo. The number of dropped frames was not logged. **The two-SIM fix has not been tested on the phone, incoming calls have not been checked on this build, and most of the tests below were made on earlier builds.**
 
 | Feature | State |
 | --- | --- |
