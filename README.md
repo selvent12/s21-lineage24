@@ -56,6 +56,7 @@ The current build is **20261217**. It changes the automatic brightness, has a fi
 
 - The bootloader must be unlocked and Android Verified Boot verification is off, so changed system files are not detected at boot.
 - StrongBox works: a key was created, used and attested on the phone.
+- The kernel is Linux 5.4, which gets no more fixes upstream. See [kernel security](docs/kernel-security.md) for the CVEs we checked, fixed and left open.
 
 ### Known problems
 
