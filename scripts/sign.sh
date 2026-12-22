@@ -33,7 +33,10 @@ done > "$W/test-certs"
 n=0
 while read -r apk; do
     n=$((n + 1))
-    if apksigner verify --print-certs "$apk" 2>/dev/null | awk '/certificate SHA-256 digest/ {print $NF}' | grep -qxFf "$W/test-certs"; then
+    # An app that cannot be checked stops the script too
+    certs=$(apksigner verify --print-certs "$apk" | awk '/certificate SHA-256 digest/ {print $NF}')
+    [ -n "$certs" ] || { echo "no certificate found: ${apk#$W/apks/}" >&2; exit 1; }
+    if grep -qxFf "$W/test-certs" <<< "$certs"; then
         echo "signed with a test key: ${apk#$W/apks/}" >&2; exit 1
     fi
 done < <(find "$W/apks" -name '*.apk')

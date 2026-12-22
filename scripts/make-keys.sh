@@ -6,11 +6,18 @@ TOP=$(cd "${1:?usage: make-keys.sh <source directory> <key directory>}" && pwd);
 META=$TOP/out/target/product/o1s/obj/PACKAGING/target_files_intermediates/lineage_o1s-target_files/META
 umask 077; mkdir -p "$KEYS"; chmod 700 "$KEYS"; cd "$KEYS"
 # The private key in the clear must not stay behind when the script stops
-trap 'rm -f .tmp.pem' EXIT
+trap 'rm -f .tmp.pem ./*.pk8.tmp' EXIT
 make_key() { # name, bits, "pem" to keep the APEX payload key
-    # A complete key is kept. A key that was cut off by an earlier run is made again.
-    if [ -s "$1.pk8" ] && [ -s "$1.x509.pem" ] && { [ "${3:-}" != pem ] || [ -s "$1.pem" ]; }; then return; fi
-    rm -f "$1.pk8" "$1.x509.pem" "$1.pem"
+    # An existing private key is never replaced: builds signed with it could not be updated any more.
+    # The .pk8 is written last, so an earlier run that was cut off left no .pk8 and its key is made again.
+    if [ -s "$1.pk8" ]; then
+        [ -s "$1.x509.pem" ] || { echo "$1.pk8 exists without $1.x509.pem: restore it from your backup" >&2; exit 1; }
+        if [ "${3:-}" = pem ] && [ ! -s "$1.pem" ]; then
+            openssl pkcs8 -inform DER -nocrypt -in "$1.pk8" -out "$1.pem"
+        fi
+        return
+    fi
+    rm -f "$1.x509.pem" "$1.pem"
     openssl genrsa -f4 "$2" 2>/dev/null > .tmp.pem
     openssl req -new -x509 -sha256 -key .tmp.pem -out "$1.x509.pem" -days 10000 -subj "/CN=$1"
     openssl pkcs8 -in .tmp.pem -topk8 -outform DER -out "$1.pk8.tmp" -nocrypt
